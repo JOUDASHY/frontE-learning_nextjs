@@ -56,19 +56,21 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <select
-            value={lang}
-            onChange={(e) => setLang(e.target.value as typeof lang)}
-            className={`rounded-full border px-3 py-2 text-sm outline-none transition ${scrolled ? "border-white/20 bg-white/10 text-white [color-scheme:dark]" : "border-white/30 bg-ink/25 text-white backdrop-blur [color-scheme:dark]"}`}
-            aria-label="Language"
-          >
-            {LANGS.map((l) => (
-              <option key={l.code} value={l.code}>
-                {l.flag} {l.label}
-              </option>
-            ))}
-          </select>
+        <div className="hidden items-center gap-1 lg:flex" aria-label="Language">
+          {LANGS.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              onClick={() => setLang(l.code)}
+              title={l.label}
+              aria-label={l.label}
+              aria-pressed={lang === l.code}
+              className={`flex h-9 items-center gap-1.5 rounded-full border px-2 transition ${lang === l.code ? "border-primary bg-white/15" : scrolled ? "border-white/10 hover:border-white/30" : "border-white/25 bg-ink/25 backdrop-blur hover:border-white/50"}`}
+            >
+              <img src={`https://flagcdn.com/w40/${l.code === "en" ? "gb" : l.code}.png`} alt="" width={18} height={12} className="h-3 w-[18px] object-cover" />
+              <span className="text-[11px] font-bold uppercase text-white">{l.code}</span>
+            </button>
+          ))}
         </div>
 
         <button onClick={() => setOpen(!open)} className={`flex h-10 w-10 items-center justify-center rounded-full border transition lg:hidden ${scrolled ? "border-white/20 bg-white/10 text-white" : "border-white/30 bg-ink/25 text-white backdrop-blur"}`} aria-label="Menu" aria-expanded={open}>
@@ -87,12 +89,13 @@ export default function Navbar() {
             {LANGS.map((l) => (
               <button
                 key={l.code}
+                type="button"
                 onClick={() => setLang(l.code)}
-                className={`rounded-full px-3 py-1 text-sm font-medium ${
-                  lang === l.code ? "bg-secondary text-white" : "bg-secondary-light text-secondary"
-                }`}
+                aria-pressed={lang === l.code}
+                className={`flex h-9 items-center gap-2 rounded-full border px-3 text-sm font-bold ${lang === l.code ? "border-primary bg-primary text-ink" : "border-white/20 bg-white/10 text-white"}`}
               >
-                {l.flag} {l.code.toUpperCase()}
+                <img src={`https://flagcdn.com/w40/${l.code === "en" ? "gb" : l.code}.png`} alt="" width={20} height={13} className="h-[13px] w-5 object-cover" />
+                {l.code.toUpperCase()}
               </button>
             ))}
           </div>

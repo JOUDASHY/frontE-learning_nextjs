@@ -10,6 +10,7 @@ import { LANGS } from "@/lib/i18n";
 export default function Navbar() {
   const { lang, setLang, t } = useLang();
   const [open, setOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
@@ -22,6 +23,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    setLanguageOpen(false);
   }, [pathname]);
 
   const links = [
@@ -56,21 +58,42 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-1 lg:flex" aria-label="Language">
-          {LANGS.map((l) => (
-            <button
-              key={l.code}
-              type="button"
-              onClick={() => setLang(l.code)}
-              title={l.label}
-              aria-label={l.label}
-              aria-pressed={lang === l.code}
-              className={`flex h-9 items-center gap-1.5 rounded-full border px-2 transition ${lang === l.code ? "border-primary bg-white/15" : scrolled ? "border-white/10 hover:border-white/30" : "border-white/25 bg-ink/25 backdrop-blur hover:border-white/50"}`}
-            >
-              <img src={`https://flagcdn.com/w40/${l.code === "en" ? "gb" : l.code}.png`} alt="" width={18} height={12} className="h-3 w-[18px] object-cover" />
-              <span className="text-[11px] font-bold uppercase text-white">{l.code}</span>
-            </button>
-          ))}
+        <div className="relative hidden lg:block">
+          <button
+            type="button"
+            onClick={() => setLanguageOpen((current) => !current)}
+            aria-label="Language"
+            aria-haspopup="listbox"
+            aria-expanded={languageOpen}
+            className={`flex h-11 min-w-40 items-center gap-2.5 rounded-lg border px-3.5 text-sm font-semibold shadow-sm transition ${scrolled ? "border-white/20 bg-white/10 text-white hover:bg-white/15" : "border-white/30 bg-ink/25 text-white backdrop-blur hover:bg-ink/35"}`}
+          >
+            <img src={`https://flagcdn.com/w40/${lang === "en" ? "gb" : lang}.png`} alt="" width={20} height={13} className="h-[13px] w-5 object-cover" />
+            <span className="flex-1 text-left">{LANGS.find((l) => l.code === lang)?.label}</span>
+            <span aria-hidden="true" className={`text-xs transition-transform ${languageOpen ? "rotate-180" : ""}`}>⌄</span>
+          </button>
+
+          {languageOpen && (
+            <div role="listbox" aria-label="Language" className="absolute right-0 mt-2 w-44 overflow-hidden rounded-lg border border-ink/10 bg-[#fbfaf5] p-1.5 shadow-[0_18px_45px_rgba(25,44,39,0.22)]">
+              <p className="px-2.5 pb-1 pt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink/40">Language</p>
+              {LANGS.map((l) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  role="option"
+                  aria-selected={lang === l.code}
+                  onClick={() => {
+                    setLang(l.code);
+                    setLanguageOpen(false);
+                  }}
+                  className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2.5 text-left text-sm font-semibold transition ${lang === l.code ? "bg-secondary text-white" : "text-ink/75 hover:bg-primary-light hover:text-ink"}`}
+                >
+                  <img src={`https://flagcdn.com/w40/${l.code === "en" ? "gb" : l.code}.png`} alt="" width={24} height={16} className="h-4 w-6 object-cover shadow-sm" />
+                  <span className="flex-1">{l.label}</span>
+                  {lang === l.code && <span aria-hidden="true" className="text-xs">✓</span>}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <button onClick={() => setOpen(!open)} className={`flex h-10 w-10 items-center justify-center rounded-full border transition lg:hidden ${scrolled ? "border-white/20 bg-white/10 text-white" : "border-white/30 bg-ink/25 text-white backdrop-blur"}`} aria-label="Menu" aria-expanded={open}>
@@ -85,17 +108,17 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          <div className="flex gap-2 pt-2">
+          <div className="grid grid-cols-3 gap-2 pt-2">
             {LANGS.map((l) => (
               <button
                 key={l.code}
                 type="button"
                 onClick={() => setLang(l.code)}
                 aria-pressed={lang === l.code}
-                className={`flex h-9 items-center gap-2 rounded-full border px-3 text-sm font-bold ${lang === l.code ? "border-primary bg-primary text-ink" : "border-white/20 bg-white/10 text-white"}`}
+                className={`flex h-11 items-center justify-center gap-2 border px-2 text-sm font-bold ${lang === l.code ? "border-primary bg-primary text-ink" : "border-white/20 bg-white/10 text-white"}`}
               >
                 <img src={`https://flagcdn.com/w40/${l.code === "en" ? "gb" : l.code}.png`} alt="" width={20} height={13} className="h-[13px] w-5 object-cover" />
-                {l.code.toUpperCase()}
+                {l.label}
               </button>
             ))}
           </div>

@@ -1,0 +1,10 @@
+LinguaHub - Plateforme de cours de langues en ligne (Next.js + Tailwind, TSX)
+
+1. Extraire l'archive
+2. Ouvrir un terminal dans le dossier "langues-online"
+3. npm install
+4. npm run dev
+5. Ouvrir http://localhost:3000
+
+Langues du site : FR / EN / ES (modifiable dans lib/i18n.ts)
+Couleurs : primaire #e8a535, secondaire #2b7c82 (tailwind.config.ts)

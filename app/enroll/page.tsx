@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
-import { ProgramSection, TeachersSection, FaqSection } from "@/components/ContentSections";
 
 export default function EnrollPage() {
   const { t } = useLang();
@@ -47,9 +46,6 @@ export default function EnrollPage() {
           </div>
         </div>
       </section>
-      <ProgramSection />
-      <TeachersSection />
-      <FaqSection />
     </main>
   );
 }

@@ -107,6 +107,51 @@ body {
   }
 }
 
+
+.visual-language {
+  background-image: image-set(url("https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=2000&q=88") 1x, url("https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=3840&q=90") 2x);
+}
+
+.visual-speaking {
+  background-image: image-set(url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=88") 1x, url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=3840&q=90") 2x);
+}
+
+.visual-teacher {
+  background-image: image-set(url("https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=2000&q=88") 1x, url("https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=3840&q=90") 2x);
+}
+
+.visual-travel {
+  background-image: image-set(url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=88") 1x, url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=3840&q=90") 2x);
+}
+
+.visual-study {
+  background-image: image-set(url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=2000&q=88") 1x, url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=3840&q=90") 2x);
+}
+
+.visual-office {
+  background-image: image-set(url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=88") 1x, url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=3840&q=90") 2x);
+}
+
+.visual-audio {
+  background-image: image-set(url("https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=2000&q=88") 1x, url("https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=3840&q=90") 2x);
+}
+
+.visual-photo {
+  background-position: center;
+  background-size: cover;
+  background-color: #eef3ef;
+}
+
+@media (max-width: 767px) {
+  .visual-language { background-image: url("https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=1200&q=86"); }
+  .visual-speaking { background-image: url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=86"); }
+  .visual-teacher { background-image: url("https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=86"); }
+  .visual-travel { background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=86"); }
+  .visual-study { background-image: url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=86"); }
+  .visual-office { background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=86"); }
+  .visual-audio { background-image: url("https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=86"); }
+}
+
 .stat-band {
   background: #f7f9f7;
   border-top: 1px solid rgb(23 100 86 / 12%);

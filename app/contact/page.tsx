@@ -3,7 +3,6 @@
 import { FormEvent } from "react";
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
-import { AdvantagesSection, FaqSection } from "@/components/ContentSections";
 
 export default function ContactPage() {
   const { t } = useLang();
@@ -89,8 +88,6 @@ ${message}`;
           </div>
         </div>
       </section>
-      <AdvantagesSection />
-      <FaqSection />
     </main>
   );
 }

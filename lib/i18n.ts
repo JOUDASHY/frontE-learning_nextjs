@@ -81,6 +81,17 @@ const fr = {
     title: "Une question ? Parlons-en.", sub: "Écrivez-nous pour choisir votre langue ou organiser votre première séance.", label: "Nous écrire", email: "contact@linguahub.example", note: "Adresse provisoire pour la maquette.",
     name: "Nom", mail: "Adresse mail", subject: "Objet", message: "Message", placeholders: { name: "Votre nom", mail: "vous@exemple.com", subject: "Demande de cours", message: "Parlez-nous de votre objectif..." }, send: "Envoyer le message", response: "Réponse sous 24 heures", languages: "Cours disponibles", next: "Votre demande sera préparée pour votre application mail.", nextTitle: "Simple et direct"
   },
+  gallery: {
+    eyebrow: "La plateforme en images",
+    title: "Apprenez dans un environnement clair, vivant et motivant",
+    sub: "Des visuels qui reflètent notre approche : des échanges réels, des professeurs à l'écoute et des parcours adaptés à votre quotidien.",
+    items: [
+      { t: "Apprendre ensemble", d: "Des sessions vivantes où chacun participe et progresse à son rythme.", cls: "visual-speaking" },
+      { t: "Un accompagnement humain", d: "Un professeur natif qui vous guide, vous corrige et vous encourage.", cls: "visual-teacher" },
+      { t: "Utile pour voyager", d: "Préparez vos échanges, votre séjour et vos rencontres en toute confiance.", cls: "visual-travel" },
+      { t: "Prêt pour le travail", d: "Développez le vocabulaire et l'aisance dont vous avez besoin dans votre métier.", cls: "visual-office" },
+    ],
+  },
   advantages: {
     eyebrow: "Pourquoi LinguaHub",
     title: "Un accompagnement pensé pour des progrès visibles",
@@ -225,6 +236,17 @@ const en: Dict = {
     title: "Have a question? Let's talk.", sub: "Write to us to choose a language or arrange your first lesson.", label: "Email us", email: "contact@linguahub.example", note: "Temporary address for this mockup.",
     name: "Name", mail: "Email address", subject: "Subject", message: "Message", placeholders: { name: "Your name", mail: "you@example.com", subject: "Course enquiry", message: "Tell us about your goal..." }, send: "Send message", response: "Reply within 24 hours", languages: "Available courses", next: "Your request will open in your email application.", nextTitle: "Simple and direct"
   },
+  gallery: {
+    eyebrow: "The platform in pictures",
+    title: "Learn in a clear, lively and motivating environment",
+    sub: "Images that reflect our approach: real conversations, attentive teachers and paths that fit your daily life.",
+    items: [
+      { t: "Learning together", d: "Lively sessions where everyone participates and progresses at their own pace.", cls: "visual-speaking" },
+      { t: "Human support", d: "A native teacher who guides you, corrects you and encourages you.", cls: "visual-teacher" },
+      { t: "Useful for travel", d: "Prepare your conversations, your stay and your meetings with confidence.", cls: "visual-travel" },
+      { t: "Ready for work", d: "Build the vocabulary and confidence you need in your profession.", cls: "visual-office" },
+    ],
+  },
   advantages: {
     eyebrow: "Why LinguaHub",
     title: "Support designed for visible progress",
@@ -366,6 +388,17 @@ const es: Dict = {
   contact: {
     title: "¿Tienes alguna pregunta? Hablemos.", sub: "Escríbenos para elegir un idioma u organizar tu primera clase.", label: "Escríbenos", email: "contact@linguahub.example", note: "Dirección provisional para esta maqueta.",
     name: "Nombre", mail: "Correo electrónico", subject: "Asunto", message: "Mensaje", placeholders: { name: "Tu nombre", mail: "tu@ejemplo.com", subject: "Consulta sobre clases", message: "Cuéntanos tu objetivo..." }, send: "Enviar mensaje", response: "Respuesta en 24 horas", languages: "Cursos disponibles", next: "Tu solicitud se abrirá en tu aplicación de correo.", nextTitle: "Simple y directo"
+  },
+  gallery: {
+    eyebrow: "La plataforma en imágenes",
+    title: "Aprende en un entorno claro, vivo y motivador",
+    sub: "Imágenes que reflejan nuestro enfoque: conversaciones reales, profesores atentos y recorridos adaptados a tu día a día.",
+    items: [
+      { t: "Aprender juntos", d: "Sesiones dinámicas donde todos participan y progresan a su ritmo.", cls: "visual-speaking" },
+      { t: "Acompañamiento humano", d: "Un profesor nativo que te guía, te corrige y te anima.", cls: "visual-teacher" },
+      { t: "Útil para viajar", d: "Prepara tus conversaciones, tu estancia y tus encuentros con confianza.", cls: "visual-travel" },
+      { t: "Listo para trabajar", d: "Desarrolla el vocabulario y la soltura que necesitas en tu profesión.", cls: "visual-office" },
+    ],
   },
   advantages: {
     eyebrow: "Por qué LinguaHub",

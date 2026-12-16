@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import { AdvantagesSection, ProgramSection, FaqSection, FinalCtaSection } from "@/components/ContentSections";
+import { AdvantagesSection } from "@/components/ContentSections";
 
 export default function SchedulePage() {
   const { t } = useLang();
@@ -77,9 +77,6 @@ export default function SchedulePage() {
         </div>
       </section>
       <AdvantagesSection />
-      <ProgramSection />
-      <FaqSection />
-      <FinalCtaSection />
     </main>
   );
 }

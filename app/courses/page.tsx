@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
-import { ProgramSection, TeachersSection, FaqSection, FinalCtaSection } from "@/components/ContentSections";
+import { ProgramSection } from "@/components/ContentSections";
 
 const COURSES = [
   { key: "en", flag: "🇬🇧", level: "A1 → C2", lessons: 140 },
@@ -68,9 +68,6 @@ export default function CoursesPage() {
         </div>
       </section>
       <ProgramSection />
-      <TeachersSection />
-      <FaqSection />
-      <FinalCtaSection />
     </main>
   );
 }

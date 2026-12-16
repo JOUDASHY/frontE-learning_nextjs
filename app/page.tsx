@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
-import { AdvantagesSection, ProgramSection, TeachersSection, FaqSection, FinalCtaSection } from "@/components/ContentSections";
+import { GallerySection, TeachersSection, FinalCtaSection } from "@/components/ContentSections";
 
 export default function Home() {
   const { t } = useLang();
@@ -121,10 +121,8 @@ export default function Home() {
         </div>
       </section>
 
-      <AdvantagesSection />
-      <ProgramSection />
+      <GallerySection />
       <TeachersSection />
-      <FaqSection />
       <FinalCtaSection />
     </main>
   );

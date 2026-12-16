@@ -13,9 +13,22 @@ export default function SiteFooter() {
           <span className="text-lg font-extrabold tracking-tight text-ink">Lingua<span className="text-primary">Hub</span></span>
           <span className="mt-1 block text-sm font-normal text-ink/55">{t.footer.desc}</span>
         </Link>
-        <div className="flex items-center gap-6">
-          <Link href="/contact" className="transition hover:text-secondary">{t.nav.contact}</Link>
-          <p>© {new Date().getFullYear()} LinguaHub. {t.footer.rights}</p>
+        <div className="flex flex-col items-start gap-4 md:items-end">
+          <div className="flex items-center gap-6">
+            <Link href="/contact" className="transition hover:text-secondary">{t.nav.contact}</Link>
+            <p>© {new Date().getFullYear()} LinguaHub. {t.footer.rights}</p>
+          </div>
+          <p className="text-xs text-ink/50">
+            Développé par{" "}
+            <a
+              href="http://portfolio-nilsen.unityfianar.site/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-secondary transition hover:text-primary-dark"
+            >
+              Nilsen
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
-import { AdvantagesSection, FaqSection, FinalCtaSection } from "@/components/ContentSections";
+import { FaqSection } from "@/components/ContentSections";
 
 export default function PricingPage() {
   const { t } = useLang();
@@ -36,12 +36,6 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
-      <section className="bg-white px-5 pb-16 sm:px-8 lg:px-12">
-        <div className="mx-auto mt-8 flex max-w-7xl flex-col justify-between gap-4 border-t border-ink/10 pt-6 text-sm leading-7 text-ink/60 sm:flex-row">
-          <p>{t.pricing.detail}</p>
-          <p className="border-l-2 border-primary/60 pl-4">{t.schedule.note}</p>
-        </div>
-      </section>
       <section className="bg-white px-5 py-16 sm:px-8 md:py-24 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
@@ -63,9 +57,7 @@ export default function PricingPage() {
           <p className="mt-8 border-l-4 border-primary bg-primary-light px-6 py-5 text-sm leading-7 text-ink/70">{t.pricingMore.note}</p>
         </div>
       </section>
-      <AdvantagesSection />
       <FaqSection />
-      <FinalCtaSection />
     </main>
   );
 }

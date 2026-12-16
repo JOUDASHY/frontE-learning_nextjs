@@ -136,3 +136,29 @@ export function FinalCtaSection() {
     </section>
   );
 }
+
+export function GallerySection() {
+  const { t } = useLang();
+  return (
+    <section className="bg-white px-5 py-16 sm:px-8 md:py-24 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.gallery.eyebrow}</p>
+          <h2 className="display-type mt-4 text-4xl leading-[1.05] text-ink sm:text-5xl">{t.gallery.title}</h2>
+          <p className="mt-5 text-base leading-8 text-ink/65">{t.gallery.sub}</p>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+          {t.gallery.items.map((item) => (
+            <article key={item.t} className="group overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_12px_35px_rgba(23,35,31,0.06)]">
+              <div className={`visual-photo h-64 sm:h-72 ${item.cls}`} aria-hidden="true" />
+              <div className="p-6">
+                <h3 className="display-type text-2xl text-ink">{item.t}</h3>
+                <p className="mt-3 text-sm leading-7 text-ink/65">{item.d}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

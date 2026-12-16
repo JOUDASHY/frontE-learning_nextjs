@@ -9,9 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: { DEFAULT: "#e4c542", dark: "#8f7410", light: "#fbf4d5" },
-        secondary: { DEFAULT: "#176456", dark: "#104c41", light: "#e7f2ec" },
-        ink: "#192c27",
+        primary: { DEFAULT: "#b8911f", dark: "#856a12", light: "#fbf3d3" },
+        secondary: { DEFAULT: "#176456", dark: "#104c41", light: "#e8f3ee" },
+        ink: "#17231f",
+        surface: "#ffffff",
+        "surface-alt": "#f6f8f5",
+        cream: "#ffffff",
       },
     },
   },

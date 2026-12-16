@@ -7,13 +7,16 @@ export default function SiteFooter() {
   const { t } = useLang();
 
   return (
-    <footer className="border-t border-ink/10 px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 py-7 text-sm text-ink/55 md:flex-row md:items-center">
-        <Link href="/" className="font-bold text-ink">
-          Lingua<span className="text-primary-dark">Hub</span>
-          <span className="ml-2 font-normal text-ink/55">{t.footer.desc}</span>
+    <footer className="border-t border-ink/10 bg-white px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 py-8 text-sm text-ink/60 md:flex-row md:items-center">
+        <Link href="/" className="group">
+          <span className="text-lg font-extrabold tracking-tight text-ink">Lingua<span className="text-primary">Hub</span></span>
+          <span className="mt-1 block text-sm font-normal text-ink/55">{t.footer.desc}</span>
         </Link>
-        <p>© {new Date().getFullYear()} LinguaHub. {t.footer.rights}</p>
+        <div className="flex items-center gap-6">
+          <Link href="/contact" className="transition hover:text-secondary">{t.nav.contact}</Link>
+          <p>© {new Date().getFullYear()} LinguaHub. {t.footer.rights}</p>
+        </div>
       </div>
     </footer>
   );

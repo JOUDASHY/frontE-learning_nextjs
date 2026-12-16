@@ -8,11 +8,14 @@ html {
 
 body {
   font-family: "Avenir Next", Avenir, "Trebuchet MS", sans-serif;
+  background: #ffffff;
+  color: #17231f;
 }
 
 .display-type {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .site-header {
@@ -20,14 +23,8 @@ body {
   transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease;
 }
 
-.hero-section {
-  position: relative;
-  overflow: hidden;
-  background: #fbfaf5;
-}
-
 .hero-photo {
-  background-image: image-set(url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=88") 1x, url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=3840&q=90") 2x);
+  background-image: image-set(url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=82") 1x, url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=3840&q=85") 2x);
   background-position: center;
   background-size: cover;
 }
@@ -44,14 +41,14 @@ body {
 .fullscreen-hero::before {
   position: absolute;
   z-index: 0;
-  background: rgb(15 44 37 / 68%);
+  background: rgb(8 22 19 / 88%);
   content: "";
   inset: 0;
 }
 
 @media (max-width: 767px) {
   .fullscreen-hero::before {
-    background: rgb(15 44 37 / 66%);
+    background: rgb(8 22 19 / 90%);
   }
 }
 
@@ -65,76 +62,66 @@ body {
 }
 
 .courses-photo {
-  background-image: image-set(url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=88") 1x, url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=3840&q=90") 2x);
+  background-image: image-set(url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=82") 1x, url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=3840&q=85") 2x);
 }
 
 .schedule-photo {
-  background-image: image-set(url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1920&q=88") 1x, url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=3840&q=90") 2x);
+  background-image: image-set(url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1920&q=82") 1x, url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=3840&q=85") 2x);
 }
 
 .pricing-photo {
-  background-image: image-set(url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=88") 1x, url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=3840&q=90") 2x);
+  background-image: image-set(url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=82") 1x, url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=3840&q=85") 2x);
 }
 
 .enroll-photo {
-  background-image: image-set(url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=88") 1x, url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=3840&q=90") 2x);
+  background-image: image-set(url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=82") 1x, url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=3840&q=85") 2x);
 }
 
 .contact-photo {
-  background-image: image-set(url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1920&q=88") 1x, url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=3840&q=90") 2x);
+  background-image: image-set(url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1920&q=82") 1x, url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=3840&q=85") 2x);
 }
 
 @media (max-width: 767px) {
   .hero-photo {
-    background-image: image-set(url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=768&q=85") 1x, url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1536&q=88") 2x);
+    background-image: image-set(url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=768&q=80") 1x, url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1536&q=84") 2x);
   }
 
   .courses-photo {
-    background-image: image-set(url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=768&q=85") 1x, url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1536&q=88") 2x);
+    background-image: image-set(url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=768&q=80") 1x, url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1536&q=84") 2x);
   }
 
   .schedule-photo {
-    background-image: image-set(url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=768&q=85") 1x, url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1536&q=88") 2x);
+    background-image: image-set(url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=768&q=80") 1x, url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1536&q=84") 2x);
   }
 
   .pricing-photo {
-    background-image: image-set(url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=768&q=85") 1x, url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1536&q=88") 2x);
+    background-image: image-set(url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=768&q=80") 1x, url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1536&q=84") 2x);
   }
 
   .enroll-photo {
-    background-image: image-set(url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=768&q=85") 1x, url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1536&q=88") 2x);
+    background-image: image-set(url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=768&q=80") 1x, url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1536&q=84") 2x);
   }
 
   .contact-photo {
-    background-image: image-set(url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=768&q=85") 1x, url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1536&q=88") 2x);
+    background-image: image-set(url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=768&q=80") 1x, url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1536&q=84") 2x);
   }
 }
 
-.photo-frame {
-  box-shadow: 0 28px 70px rgb(25 44 39 / 17%);
-}
-
 .stat-band {
-  background: #176456;
-}
-
-.course-row {
-  transition: background-color 180ms ease, transform 180ms ease;
-}
-
-.course-row:hover {
-  transform: translateY(-3px);
+  background: #f7f9f7;
+  border-top: 1px solid rgb(23 100 86 / 12%);
+  border-bottom: 1px solid rgb(23 100 86 / 12%);
 }
 
 .course-tile {
   min-height: 190px;
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, background-color 180ms ease;
 }
 
 .course-tile:hover {
-  transform: translateY(-3px);
-  border-color: rgb(23 100 86 / 35%);
-  box-shadow: 0 16px 36px rgb(25 44 39 / 8%);
+  transform: translateY(-4px);
+  border-color: rgb(184 145 31 / 55%);
+  box-shadow: 0 20px 45px rgb(23 35 31 / 10%);
 }
 
 .page-enter {
@@ -154,15 +141,20 @@ body {
 }
 
 .method-band {
-  background: #f0f3eb;
+  background: #ffffff;
 }
 
 .review-band {
-  background: #fbf4d5;
+  background: #f8faf8;
 }
 
 .cta-band {
-  background: #176456;
+  background: #f7f9f7;
+}
+
+.surface-panel {
+  background: #ffffff;
+  border: 1px solid rgb(23 35 31 / 10%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,18 +1,25 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { Dict, Lang, dictionaries } from "@/lib/i18n";
+import { Dict, Lang, LANGS, dictionaries } from "@/lib/i18n";
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict };
 
 const LanguageContext = createContext<Ctx | null>(null);
 
+const AVAILABLE_LANGS = new Set(LANGS.map((l) => l.code));
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("fr");
+  const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
     const saved = localStorage.getItem("lang") as Lang | null;
-    if (saved && saved in dictionaries) setLangState(saved);
+    if (saved && AVAILABLE_LANGS.has(saved)) {
+      setLangState(saved);
+    } else {
+      setLangState("en");
+      localStorage.setItem("lang", "en");
+    }
   }, []);
 
   useEffect(() => {

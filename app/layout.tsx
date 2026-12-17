@@ -5,8 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
 export const metadata: Metadata = {
-  title: "LinguaHub - Cours de langues en ligne",
-  description: "Plateforme de cours de langues en ligne avec des professeurs natifs.",
+  title: "Polygloth Fluency Academy - Online Language Courses",
+  description: "Online English and Spanish courses with native teachers.",
   icons: {
     icon: "/logo.jpg",
     shortcut: "/logo.jpg",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="en">
       <body className="bg-white text-ink antialiased">
         <LanguageProvider>
           <Navbar />

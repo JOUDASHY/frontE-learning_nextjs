@@ -45,7 +45,7 @@ ${message}`;
                 <p className="mt-2 text-xs leading-6 text-white/75">{t.contact.response}</p>
               </div>
               <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">EN · ES · FR</p>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">EN · ES</p>
                 <p className="mt-2 text-xs leading-6 text-white/75">{t.contact.languages}</p>
               </div>
             </div>

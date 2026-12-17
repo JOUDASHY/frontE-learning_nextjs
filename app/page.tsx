@@ -45,7 +45,7 @@ export default function Home() {
             <p className="display-type mt-3 text-4xl leading-tight text-white">Hola,</p>
             <p className="display-type text-4xl leading-tight text-white/90">¿qué tal?</p>
             <div className="mt-6 h-px w-16 bg-primary/70" />
-            <p className="mt-5 text-sm text-white/70">{t.stats[3].v} · {t.stats[3].l}</p>
+            <p className="mt-5 text-sm text-white/70">{t.stats[2].v} · {t.stats[2].l}</p>
           </div>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">LinguaHub</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">Polygloth Fluency Academy</p>
               <h2 className="display-type mt-4 text-4xl leading-[1.05] text-ink sm:text-5xl">{t.method.title}</h2>
               <p className="mt-5 max-w-sm text-base leading-8 text-ink/65">{t.method.sub}</p>
               <Link href="/courses" className="mt-8 inline-flex items-center gap-3 rounded-full border border-secondary/30 px-5 py-3 text-sm font-bold text-secondary transition hover:bg-secondary hover:text-white">
@@ -95,12 +95,11 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">Avis</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.nav.reviews}</p>
               <h2 className="display-type mt-4 max-w-2xl text-4xl leading-[1.05] text-ink sm:text-5xl">{t.reviews.title}</h2>
             </div>
             <div className="inline-flex items-center gap-3 rounded-full border border-primary/30 bg-primary-light px-4 py-2">
               <span className="text-sm font-bold tracking-[0.18em] text-primary-dark">★★★★★</span>
-              <span className="text-sm font-semibold text-ink">{t.stats[3].v}</span>
             </div>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">

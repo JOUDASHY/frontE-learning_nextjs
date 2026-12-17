@@ -12,7 +12,7 @@ export default function PricingPage() {
       <section className="pricing-photo fullscreen-hero flex items-center bg-ink text-white">
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1fr_0.75fr] lg:px-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">LinguaHub <span className="mx-2 text-white/40">/</span> {t.nav.pricing}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Polygloth Fluency Academy <span className="mx-2 text-white/40">/</span> {t.nav.pricing}</p>
             <h1 className="display-type mt-5 text-5xl leading-[1.0] sm:text-6xl lg:text-7xl">{t.pricing.title}</h1>
             <p className="mt-6 max-w-lg text-base leading-8 text-white/80 sm:text-lg">{t.pricing.sub}</p>
             <div className="mt-10 flex flex-wrap items-center gap-4 text-sm text-white/75">
@@ -24,7 +24,7 @@ export default function PricingPage() {
           <div className="surface-panel relative rounded-2xl border-l-4 border-l-primary bg-white p-8 shadow-[0_20px_55px_rgba(23,35,31,0.15)] sm:p-10">
             <div className="flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink/60">{t.pricing.course}</p>
-              <span className="rounded-full bg-primary-light px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary-dark">Populaire</span>
+              <span className="rounded-full bg-primary-light px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary-dark">Popular</span>
             </div>
             <p className="display-type mt-5 text-5xl text-secondary sm:text-6xl">{t.pricing.price}</p>
             <p className="mt-2 text-sm font-semibold text-ink/60">{t.pricing.unit}</p>

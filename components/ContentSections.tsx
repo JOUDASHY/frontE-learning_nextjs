@@ -72,10 +72,9 @@ export function TeachersSection() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t.teachers.eyebrow}</p>
           <h2 className="display-type mt-4 text-4xl leading-[1.05] sm:text-5xl">{t.teachers.title}</h2>
           <p className="mt-5 text-base leading-8 text-white/80">{t.teachers.sub}</p>
-          <div className="mt-9 grid grid-cols-3 gap-3 border-t border-white/20 pt-6">
+          <div className="mt-9 grid grid-cols-2 gap-3 border-t border-white/20 pt-6">
             <div><p className="display-type text-2xl text-primary sm:text-3xl">{t.teachers.card1.v}</p><p className="mt-1 text-xs text-white/70">{t.teachers.card1.l}</p></div>
             <div><p className="display-type text-2xl text-primary sm:text-3xl">{t.teachers.card2.v}</p><p className="mt-1 text-xs text-white/70">{t.teachers.card2.l}</p></div>
-            <div><p className="display-type text-2xl text-primary sm:text-3xl">{t.teachers.card3.v}</p><p className="mt-1 text-xs text-white/70">{t.teachers.card3.l}</p></div>
           </div>
         </div>
         <div className="flex flex-col justify-center">

@@ -13,7 +13,7 @@ export default function SchedulePage() {
     <main className="page-enter min-h-screen bg-white pb-20 text-ink">
       <section className="schedule-photo fullscreen-hero flex min-h-[calc(100svh-4rem)] items-center bg-ink text-white">
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start px-6 py-14 sm:px-10 md:px-12 lg:px-12">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">LinguaHub <span className="mx-2 text-white/40">/</span> {t.nav.schedule}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Polygloth Fluency Academy <span className="mx-2 text-white/40">/</span> {t.nav.schedule}</p>
           <h1 className="display-type mt-5 max-w-3xl text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">{t.schedule.title}</h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-white/80 sm:text-lg">{t.schedule.sub}</p>
           <p className="mt-8 border-l-2 border-primary pl-5 text-sm font-medium text-white/85">{t.schedule.note}</p>

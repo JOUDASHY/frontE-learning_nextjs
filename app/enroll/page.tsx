@@ -30,7 +30,7 @@ export default function EnrollPage() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-4 border-b border-ink/10 pb-7 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">LinguaHub</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">Polygloth Fluency Academy</p>
               <h2 className="display-type mt-3 text-3xl text-ink sm:text-4xl">{t.steps.title}</h2>
             </div>
             <Link href="/courses" className="inline-flex items-center gap-3 text-sm font-bold text-secondary transition hover:text-primary-dark">{t.nav.courses} →</Link>

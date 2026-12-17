@@ -40,9 +40,9 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link href="/" className={`flex items-center gap-3 text-xl font-extrabold tracking-tight transition-colors ${scrolled ? "text-ink" : "text-white"}`}>
           <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
-            <Image src="/logo.jpg" alt="LinguaHub" fill sizes="44px" priority className="object-contain p-0.5" />
+            <Image src="/logo.jpg" alt="Polygloth Fluency Academy" fill sizes="44px" priority className="object-contain p-0.5" />
           </span>
-          <span>Lingua<span className="text-primary">Hub</span></span>
+          <span>Polygloth<span className="text-primary"> Fluency</span></span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">

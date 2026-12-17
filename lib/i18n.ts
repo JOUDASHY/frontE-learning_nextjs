@@ -1,7 +1,6 @@
 export type Lang = "fr" | "en" | "es";
 
 export const LANGS: { code: Lang; label: string; flag: string }[] = [
-  { code: "fr", label: "Français", flag: "FR" },
   { code: "en", label: "English", flag: "EN" },
   { code: "es", label: "Español", flag: "ES" },
 ];
@@ -12,15 +11,14 @@ const fr = {
     badge: "Cours de langues en ligne",
     title1: "Parlez une nouvelle langue",
     title2: "avec confiance.",
-    sub: "Des cours en direct avec des professeurs natifs, des leçons interactives et un suivi personnalisé, où que vous soyez.",
+    sub: "Des cours en direct avec des professeurs qualifiés, des leçons interactives et un suivi personnalisé, où que vous soyez.",
     cta1: "Essai gratuit",
     cta2: "Voir les cours",
   },
   stats: [
     { v: "25 000+", l: "Étudiants actifs" },
-    { v: "120+", l: "Professeurs natifs" },
-    { v: "6", l: "Langues enseignées" },
-    { v: "4,9/5", l: "Note moyenne" },
+    { v: "120+", l: "Professeurs qualifiés" },
+    { v: "2", l: "Langues enseignées" },
   ],
   courses: {
     title: "Choisissez votre langue",
@@ -54,7 +52,7 @@ const fr = {
     title: "Une méthode qui fonctionne",
     sub: "Tout ce qu'il faut pour progresser vite et durablement.",
     features: [
-      { icon: "◉", t: "Cours en direct", d: "Des sessions en visio avec des professeurs natifs, en petit groupe ou en individuel." },
+      { icon: "◉", t: "Cours en direct", d: "Des sessions en visio avec des professeurs qualifiés, en petit groupe ou en individuel." },
       { icon: "◈", t: "Leçons interactives", d: "Exercices, quiz et révisions espacées pour mémoriser durablement." },
       { icon: "◎", t: "Suivi personnalisé", d: "Un tableau de bord clair pour suivre vos progrès et vos objectifs." },
       { icon: "◐", t: "Partout, à tout moment", d: "Apprenez sur ordinateur, tablette ou mobile, à votre rythme." },
@@ -78,7 +76,7 @@ const fr = {
   },
   cta: { title: "Prêt à vous lancer ?", sub: "Votre premier cours d'essai est offert. Sans engagement.", btn: "Réserver mon essai gratuit" },
   contact: {
-    title: "Une question ? Parlons-en.", sub: "Écrivez-nous pour choisir votre langue ou organiser votre première séance.", label: "Nous écrire", email: "contact@linguahub.example", note: "Adresse provisoire pour la maquette.",
+    title: "Une question ? Parlons-en.", sub: "Écrivez-nous pour choisir votre langue ou organiser votre première séance.", label: "Nous écrire", email: "contact@polyglothfluency.example", note: "Adresse provisoire pour la maquette.",
     name: "Nom", mail: "Adresse mail", subject: "Objet", message: "Message", placeholders: { name: "Votre nom", mail: "vous@exemple.com", subject: "Demande de cours", message: "Parlez-nous de votre objectif..." }, send: "Envoyer le message", response: "Réponse sous 24 heures", languages: "Cours disponibles", next: "Votre demande sera préparée pour votre application mail.", nextTitle: "Simple et direct"
   },
   gallery: {
@@ -87,22 +85,22 @@ const fr = {
     sub: "Des visuels qui reflètent notre approche : des échanges réels, des professeurs à l'écoute et des parcours adaptés à votre quotidien.",
     items: [
       { t: "Apprendre ensemble", d: "Des sessions vivantes où chacun participe et progresse à son rythme.", cls: "visual-speaking" },
-      { t: "Un accompagnement humain", d: "Un professeur natif qui vous guide, vous corrige et vous encourage.", cls: "visual-teacher" },
+      { t: "Un accompagnement humain", d: "Un professeur qui vous guide, vous corrige et vous encourage.", cls: "visual-teacher" },
       { t: "Utile pour voyager", d: "Préparez vos échanges, votre séjour et vos rencontres en toute confiance.", cls: "visual-travel" },
       { t: "Prêt pour le travail", d: "Développez le vocabulaire et l'aisance dont vous avez besoin dans votre métier.", cls: "visual-office" },
     ],
   },
   advantages: {
-    eyebrow: "Pourquoi LinguaHub",
+    eyebrow: "Pourquoi Polygloth Fluency Academy",
     title: "Un accompagnement pensé pour des progrès visibles",
     sub: "Vous ne vous contentez pas d'accumuler des leçons : vous utilisez la langue dès la première séance, avec un retour clair sur vos progrès.",
     items: [
-      { t: "Des professeurs natifs", d: "Apprenez avec des formateurs qualifiés, à l'écoute de votre niveau et de votre objectif." },
-      { t: "Des groupes réduits", d: "La parole circule. Chaque apprenant participate, pose ses questions et gagne en assurance." },
+      { t: "Des professeurs qualifiés", d: "Apprenez avec des formateurs à l'écoute de votre niveau et de votre objectif." },
+      { t: "Des groupes réduits", d: "La parole circule. Chaque apprenant participe, pose ses questions et gagne en assurance." },
       { t: "Un parcours sur mesure", d: "Voyage, travail, études ou loisirs : le contenu est choisi selon votre projet." },
       { t: "Un suivi régulier", d: "Vos points forts et vos axes de progression sont notés après chaque séance." },
       { t: "Une pratique réelle", d: "Dialogues, mises en situation et conversations pour utiliser ce que vous apprenez." },
-      { t: "Uneflexibilité totale", d: "En ligne, depuis chez vous, avec des créneaux qui s'adaptent à votre agenda." },
+      { t: "Une flexibilité totale", d: "En ligne, depuis chez vous, avec des créneaux qui s'adaptent à votre agenda." },
     ],
   },
   program: {
@@ -118,11 +116,10 @@ const fr = {
   },
   teachers: {
     eyebrow: "Les professeurs",
-    title: "Des natifs, mais surtout de vrais pédagogues",
+    title: "Des professeurs, mais surtout de vrais pédagogues",
     sub: "Nos formateurs savent expliquer, corriger avec bienveillance et adapter leur rythme à chaque apprenant.",
-    card1: { v: "120+", l: "professeurs natifs" },
-    card2: { v: "6", l: "langues disponibles" },
-    card3: { v: "4,9/5", l: "note des apprenants" },
+    card1: { v: "120+", l: "professeurs qualifiés" },
+    card2: { v: "2", l: "langues disponibles" },
     text: "Avant de commencer, nous identifions votre niveau, votre objectif et vos contraintes de temps. Vous êtes ensuite accompagné par un professeur qui connaît votre parcours et prépare chaque séance en fonction de vos besoins.",
   },
   faq: {
@@ -144,7 +141,7 @@ const fr = {
     sub: "Chaque séance est préparée autour de votre objectif et se termine par un retour concret sur votre progression.",
     items: [
       { t: "Une séance de 60 minutes", d: "Un temps dédié à la compréhension, à la prononciation et à l'expression orale." },
-      { t: "Un professeur natif", d: "Un formateur qui connaît votre niveau, votre objectif et vos habitudes de travail." },
+      { t: "Un professeur dédié", d: "Un formateur qui connaît votre niveau, votre objectif et vos habitudes de travail." },
       { t: "Un support personnalisé", d: "Des exercices et du vocabulaire choisis selon le thème travaillé pendant la séance." },
       { t: "Un retour après chaque cours", d: "Vos réussites, vos erreurs fréquentes et les points à travailler pour la prochaine fois." },
     ],
@@ -167,15 +164,14 @@ const en: Dict = {
     badge: "Online language courses",
     title1: "Speak a new language",
     title2: "with confidence.",
-    sub: "Live classes with native teachers, interactive lessons and personalized tracking, wherever you are.",
+    sub: "Live classes with qualified teachers, interactive lessons and personalized tracking, wherever you are.",
     cta1: "Free trial",
     cta2: "Browse courses",
   },
   stats: [
     { v: "25,000+", l: "Active students" },
-    { v: "120+", l: "Native teachers" },
-    { v: "6", l: "Languages taught" },
-    { v: "4.9/5", l: "Average rating" },
+    { v: "120+", l: "Qualified teachers" },
+    { v: "2", l: "Languages taught" },
   ],
   courses: {
     title: "Choose your language",
@@ -209,7 +205,7 @@ const en: Dict = {
     title: "A method that works",
     sub: "Everything you need to progress fast and for good.",
     features: [
-      { icon: "◉", t: "Live classes", d: "Video sessions with native teachers, in small groups or one-to-one." },
+      { icon: "◉", t: "Live classes", d: "Video sessions with qualified teachers, in small groups or one-to-one." },
       { icon: "◈", t: "Interactive lessons", d: "Exercises, quizzes and spaced repetition to remember for the long term." },
       { icon: "◎", t: "Personalized tracking", d: "A clear dashboard to follow your progress and goals." },
       { icon: "◐", t: "Anywhere, anytime", d: "Learn on computer, tablet or phone, at your own pace." },
@@ -233,7 +229,7 @@ const en: Dict = {
   },
   cta: { title: "Ready to start?", sub: "Your first trial class is free. No commitment.", btn: "Book my free trial" },
   contact: {
-    title: "Have a question? Let's talk.", sub: "Write to us to choose a language or arrange your first lesson.", label: "Email us", email: "contact@linguahub.example", note: "Temporary address for this mockup.",
+    title: "Have a question? Let's talk.", sub: "Write to us to choose a language or arrange your first lesson.", label: "Email us", email: "contact@polyglothfluency.example", note: "Temporary address for this mockup.",
     name: "Name", mail: "Email address", subject: "Subject", message: "Message", placeholders: { name: "Your name", mail: "you@example.com", subject: "Course enquiry", message: "Tell us about your goal..." }, send: "Send message", response: "Reply within 24 hours", languages: "Available courses", next: "Your request will open in your email application.", nextTitle: "Simple and direct"
   },
   gallery: {
@@ -242,17 +238,17 @@ const en: Dict = {
     sub: "Images that reflect our approach: real conversations, attentive teachers and paths that fit your daily life.",
     items: [
       { t: "Learning together", d: "Lively sessions where everyone participates and progresses at their own pace.", cls: "visual-speaking" },
-      { t: "Human support", d: "A native teacher who guides you, corrects you and encourages you.", cls: "visual-teacher" },
+      { t: "Human support", d: "A teacher who guides you, corrects you and encourages you.", cls: "visual-teacher" },
       { t: "Useful for travel", d: "Prepare your conversations, your stay and your meetings with confidence.", cls: "visual-travel" },
       { t: "Ready for work", d: "Build the vocabulary and confidence you need in your profession.", cls: "visual-office" },
     ],
   },
   advantages: {
-    eyebrow: "Why LinguaHub",
+    eyebrow: "Why Polygloth Fluency Academy",
     title: "Support designed for visible progress",
     sub: "You do not just collect lessons: you use the language from the first session, with clear feedback on your progress.",
     items: [
-      { t: "Native teachers", d: "Learn with qualified trainers who listen to your level and your goal." },
+      { t: "Qualified teachers", d: "Learn with trainers who listen to your level and your goal." },
       { t: "Small groups", d: "Everyone speaks. Each learner participates, asks questions and gains confidence." },
       { t: "A tailored path", d: "Travel, work, study or leisure: the content is chosen according to your project." },
       { t: "Regular follow-up", d: "Your strengths and areas for improvement are noted after each session." },
@@ -273,11 +269,10 @@ const en: Dict = {
   },
   teachers: {
     eyebrow: "The teachers",
-    title: "Native speakers, but above all real educators",
+    title: "Qualified teachers, and above all real educators",
     sub: "Our trainers know how to explain, correct kindly and adapt their pace to each learner.",
-    card1: { v: "120+", l: "native teachers" },
-    card2: { v: "6", l: "languages available" },
-    card3: { v: "4.9/5", l: "learner rating" },
+    card1: { v: "120+", l: "qualified teachers" },
+    card2: { v: "2", l: "languages available" },
     text: "Before you start, we identify your level, your goal and your time constraints. You are then supported by a teacher who knows your path and prepares each session around your needs.",
   },
   faq: {
@@ -299,7 +294,7 @@ const en: Dict = {
     sub: "Each session is prepared around your goal and ends with concrete feedback on your progress.",
     items: [
       { t: "A 60-minute session", d: "Time dedicated to listening, pronunciation and speaking." },
-      { t: "A native teacher", d: "A trainer who knows your level, your goal and your working habits." },
+      { t: "A dedicated teacher", d: "A trainer who knows your level, your goal and your working habits." },
       { t: "Personalized material", d: "Exercises and vocabulary selected according to the topic covered in the session." },
       { t: "Feedback after each lesson", d: "Your successes, common mistakes and points to work on next time." },
     ],
@@ -320,15 +315,14 @@ const es: Dict = {
     badge: "Cursos de idiomas en línea",
     title1: "Habla un nuevo idioma",
     title2: "con confianza.",
-    sub: "Clases en directo con profesores nativos, lecciones interactivas y seguimiento personalizado, estés donde estés.",
+    sub: "Clases en directo con profesores cualificados, lecciones interactivas y seguimiento personalizado, estés donde estés.",
     cta1: "Prueba gratuita",
     cta2: "Ver cursos",
   },
   stats: [
     { v: "25.000+", l: "Estudiantes activos" },
-    { v: "120+", l: "Profesores nativos" },
-    { v: "6", l: "Idiomas disponibles" },
-    { v: "4,9/5", l: "Valoración media" },
+    { v: "120+", l: "Profesores cualificados" },
+    { v: "2", l: "Idiomas disponibles" },
   ],
   courses: {
     title: "Elige tu idioma",
@@ -362,7 +356,7 @@ const es: Dict = {
     title: "Un método que funciona",
     sub: "Todo lo que necesitas para progresar rápido y de forma duradera.",
     features: [
-      { icon: "◉", t: "Clases en directo", d: "Sesiones por videollamada con profesores nativos, en grupo reducido o individuales." },
+      { icon: "◉", t: "Clases en directo", d: "Sesiones por videollamada con profesores cualificados, en grupo reducido o individuales." },
       { icon: "◈", t: "Lecciones interactivas", d: "Ejercicios, cuestionarios y repaso espaciado para memorizar a largo plazo." },
       { icon: "◎", t: "Seguimiento personalizado", d: "Un panel claro para seguir tus avances y objetivos." },
       { icon: "◐", t: "En cualquier lugar", d: "Aprende en ordenador, tableta o móvil, a tu ritmo." },
@@ -386,7 +380,7 @@ const es: Dict = {
   },
   cta: { title: "¿Listo para empezar?", sub: "Tu primera clase de prueba es gratuita. Sin compromiso.", btn: "Reservar mi prueba gratuita" },
   contact: {
-    title: "¿Tienes alguna pregunta? Hablemos.", sub: "Escríbenos para elegir un idioma u organizar tu primera clase.", label: "Escríbenos", email: "contact@linguahub.example", note: "Dirección provisional para esta maqueta.",
+    title: "¿Tienes alguna pregunta? Hablemos.", sub: "Escríbenos para elegir un idioma u organizar tu primera clase.", label: "Escríbenos", email: "contact@polyglothfluency.example", note: "Dirección provisional para esta maqueta.",
     name: "Nombre", mail: "Correo electrónico", subject: "Asunto", message: "Mensaje", placeholders: { name: "Tu nombre", mail: "tu@ejemplo.com", subject: "Consulta sobre clases", message: "Cuéntanos tu objetivo..." }, send: "Enviar mensaje", response: "Respuesta en 24 horas", languages: "Cursos disponibles", next: "Tu solicitud se abrirá en tu aplicación de correo.", nextTitle: "Simple y directo"
   },
   gallery: {
@@ -395,17 +389,17 @@ const es: Dict = {
     sub: "Imágenes que reflejan nuestro enfoque: conversaciones reales, profesores atentos y recorridos adaptados a tu día a día.",
     items: [
       { t: "Aprender juntos", d: "Sesiones dinámicas donde todos participan y progresan a su ritmo.", cls: "visual-speaking" },
-      { t: "Acompañamiento humano", d: "Un profesor nativo que te guía, te corrige y te anima.", cls: "visual-teacher" },
+      { t: "Acompañamiento humano", d: "Un profesor que te guía, te corrige y te anima.", cls: "visual-teacher" },
       { t: "Útil para viajar", d: "Prepara tus conversaciones, tu estancia y tus encuentros con confianza.", cls: "visual-travel" },
       { t: "Listo para trabajar", d: "Desarrolla el vocabulario y la soltura que necesitas en tu profesión.", cls: "visual-office" },
     ],
   },
   advantages: {
-    eyebrow: "Por qué LinguaHub",
+    eyebrow: "Por qué Polygloth Fluency Academy",
     title: "Un acompañamiento pensado para progresos visibles",
     sub: "No se trata solo de acumular lecciones: usas el idioma desde la primera sesión, con comentarios claros sobre tu progreso.",
     items: [
-      { t: "Profesores nativos", d: "Aprende con formadores cualificados que escuchan tu nivel y tu objetivo." },
+      { t: "Profesores cualificados", d: "Aprende con formadores que escuchan tu nivel y tu objetivo." },
       { t: "Grupos reducidos", d: "Todos hablan. Cada alumno participa, pregunta y gana confianza." },
       { t: "Un recorrido a medida", d: "Viajes, trabajo, estudios u ocio: el contenido se elige según tu proyecto." },
       { t: "Seguimiento constante", d: "Tus puntos fuertes y áreas de mejora se anotan después de cada sesión." },
@@ -426,11 +420,10 @@ const es: Dict = {
   },
   teachers: {
     eyebrow: "Los profesores",
-    title: "Nativos, pero sobre todo grandes pedagogos",
+    title: "Profesores cualificados, y sobre todo grandes pedagogos",
     sub: "Nuestros formadores saben explicar, corregir con cariño y adaptar su ritmo a cada alumno.",
-    card1: { v: "120+", l: "profesores nativos" },
-    card2: { v: "6", l: "idiomas disponibles" },
-    card3: { v: "4,9/5", l: "valoración de alumnos" },
+    card1: { v: "120+", l: "profesores cualificados" },
+    card2: { v: "2", l: "idiomas disponibles" },
     text: "Antes de empezar, identificamos tu nivel, tu objetivo y tu disponibilidad. Después te acompaña un profesor que conoce tu recorrido y prepara cada sesión según tus necesidades.",
   },
   faq: {
@@ -452,7 +445,7 @@ const es: Dict = {
     sub: "Cada sesión se prepara según tu objetivo y termina con comentarios concretos sobre tu progreso.",
     items: [
       { t: "Una sesión de 60 minutos", d: "Tiempo dedicado a la comprensión, la pronunciación y la expresión oral." },
-      { t: "Un profesor nativo", d: "Un formador que conoce tu nivel, tu objetivo y tus hábitos de trabajo." },
+      { t: "Un profesor dedicado", d: "Un formador que conoce tu nivel, tu objetivo y tus hábitos de trabajo." },
       { t: "Material personalizado", d: "Ejercicios y vocabulario elegidos según el tema trabajado en la sesión." },
       { t: "Comentarios tras cada clase", d: "Tus aciertos, errores habituales y puntos a trabajar la próxima vez." },
     ],

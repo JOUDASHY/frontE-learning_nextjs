@@ -1,6 +1,7 @@
 export type Lang = "fr" | "en" | "es";
 
 export const LANGS: { code: Lang; label: string; flag: string }[] = [
+  { code: "fr", label: "Français", flag: "FR" },
   { code: "en", label: "English", flag: "EN" },
   { code: "es", label: "Español", flag: "ES" },
 ];

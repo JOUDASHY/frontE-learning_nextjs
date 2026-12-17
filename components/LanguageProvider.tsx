@@ -10,15 +10,12 @@ const LanguageContext = createContext<Ctx | null>(null);
 const AVAILABLE_LANGS = new Set(LANGS.map((l) => l.code));
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>("fr");
 
   useEffect(() => {
     const saved = localStorage.getItem("lang") as Lang | null;
     if (saved && AVAILABLE_LANGS.has(saved)) {
       setLangState(saved);
-    } else {
-      setLangState("en");
-      localStorage.setItem("lang", "en");
     }
   }, []);
 

@@ -102,7 +102,7 @@ export function TeachersSection() {
         <div>
           <figure>
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-secondary-light">
-              <Image src="/tolotra.jpg" alt="Tolotra" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_30%]" />
+              <Image src="/tolotra1.jpeg" alt="Tolotra" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_35%]" />
             </div>
             <figcaption className="flex items-baseline justify-between gap-4 bg-ink px-6 py-5 text-white">
               <span className="display-type text-3xl text-primary">Tolotra</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Logo from "@/components/Logo";
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
 
@@ -18,13 +18,10 @@ export default function SiteFooter() {
     <footer className="bg-ink px-5 text-white sm:px-8 lg:px-12">
       <div className="mx-auto grid max-w-7xl gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Link href="/" className="inline-flex items-center gap-3">
-            <span className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white">
-              <Image src="/logo.jpg" alt="" fill sizes="48px" className="object-contain p-1" />
-            </span>
-            <span className="text-lg font-extrabold tracking-tight">Polygloth<span className="text-primary"> Fluency Academy</span></span>
+          <Link href="/" className="inline-block" aria-label="Polygloth Fluency Academy">
+            <Logo tone="light" size="lg" />
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-7 text-white/65">{t.footer.desc}</p>
+          <p className="mt-6 max-w-sm text-sm leading-7 text-white/65">{t.footer.desc}</p>
         </div>
         <nav aria-label="Footer">
           <p className="font-semibold text-primary">Menu</p>

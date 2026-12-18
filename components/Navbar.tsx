@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Logo from "./Logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang } from "./LanguageProvider";
@@ -56,16 +56,10 @@ export default function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? "bg-white/95 shadow-soft backdrop-blur-md" : "bg-transparent"}`}>
-      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 transition-all duration-300 sm:px-8 lg:px-12 ${solid ? "h-[4.5rem]" : "h-24"}`}>
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 transition-all duration-300 sm:px-8 lg:px-12 ${solid ? "h-20" : "h-24"}`}>
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center gap-3">
-          <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-ink/5">
-            <Image src="/logo.jpg" alt="Polygloth Fluency Academy" fill sizes="44px" priority className="object-contain p-0.5" />
-          </span>
-          <span className={`text-lg font-extrabold leading-none tracking-tight transition-colors ${solid ? "text-ink" : "text-white"}`}>
-            Polygloth<span className={solid ? "text-secondary" : "text-primary"}> Fluency</span>
-            <span className={`mt-1 block text-[10px] font-bold uppercase tracking-[0.3em] ${solid ? "text-primary-dark" : "text-white/75"}`}>Academy</span>
-          </span>
+        <Link href="/" className="shrink-0" aria-label="Polygloth Fluency Academy">
+          <Logo tone={solid ? "dark" : "light"} priority />
         </Link>
 
         {/* Liens (ordinateur) */}
@@ -154,7 +148,7 @@ export default function Navbar() {
 
       {/* Menu mobile */}
       {open && (
-        <div className="h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-ink/5 bg-white px-5 pb-6 pt-3 lg:hidden">
+        <div className="h-[calc(100svh-5rem)] overflow-y-auto border-t border-ink/5 bg-white px-5 pb-6 pt-3 lg:hidden">
           <nav aria-label="Navigation mobile" className="grid gap-1">
             {[...links, { href: "/enroll", label: t.nav.enroll }].map((l) => {
               const active = pathname === l.href;

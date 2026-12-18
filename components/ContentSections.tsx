@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
 import { SectionTitle } from "@/components/PageHero";
@@ -99,17 +100,15 @@ export function TeachersSection() {
     <section className="bg-white px-5 py-20 sm:px-8 md:py-28 lg:px-12">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
-          <div className="photo photo-teacher aspect-[4/5] w-full" role="presentation" />
-          <div className="grid grid-cols-2 bg-ink text-white">
-            <div className="px-6 py-5">
-              <p className="display-type text-3xl text-primary">{t.teachers.card1.v}</p>
-              <p className="mt-1 text-sm text-white/70">{t.teachers.card1.l}</p>
+          <figure>
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-secondary-light">
+              <Image src="/tolotra.jpg" alt="Tolotra" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_30%]" />
             </div>
-            <div className="border-l border-white/15 px-6 py-5">
-              <p className="display-type text-3xl text-primary">{t.teachers.card2.v}</p>
-              <p className="mt-1 text-sm text-white/70">{t.teachers.card2.l}</p>
-            </div>
-          </div>
+            <figcaption className="flex items-baseline justify-between gap-4 bg-ink px-6 py-5 text-white">
+              <span className="display-type text-3xl text-primary">Tolotra</span>
+              <span className="text-sm text-white/75">{t.courses.items.en}, {t.courses.items.es.toLowerCase()}</span>
+            </figcaption>
+          </figure>
         </div>
         <div>
           <SectionTitle title={t.teachers.title} sub={t.teachers.sub} />

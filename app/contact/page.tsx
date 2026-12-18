@@ -3,6 +3,7 @@
 import { FormEvent } from "react";
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
+import PageHero, { SectionTitle } from "@/components/PageHero";
 
 export default function ContactPage() {
   const { t } = useLang();
@@ -27,64 +28,51 @@ ${message}`;
     { name: "subject", label: t.contact.subject, type: "text", placeholder: t.contact.placeholders.subject },
   ];
 
-  return (
-    <main className="page-enter bg-white">
-      <section className="contact-photo fullscreen-hero flex items-center bg-ink text-white">
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-14 sm:px-10 md:grid-cols-[1fr_0.8fr] lg:px-12">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t.nav.contact}</p>
-            <h1 className="display-type mt-5 max-w-2xl text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{t.contact.title}</h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-white/80">{t.contact.sub}</p>
-            <a href={`mailto:${t.contact.email}`} className="mt-8 inline-flex break-all border-b-2 border-primary pb-1 text-lg font-bold text-primary sm:text-xl">
-              {t.contact.email}
-            </a>
-            <p className="mt-4 text-xs text-white/60">{t.contact.note}</p>
-            <div className="mt-9 grid max-w-lg grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">24h</p>
-                <p className="mt-2 text-xs leading-6 text-white/75">{t.contact.response}</p>
-              </div>
-              <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">EN · ES</p>
-                <p className="mt-2 text-xs leading-6 text-white/75">{t.contact.languages}</p>
-              </div>
-            </div>
-          </div>
-          <form onSubmit={handleSubmit} className="surface-panel w-full max-w-lg rounded-2xl bg-white p-6 shadow-[0_24px_70px_rgba(23,35,31,0.16)] sm:p-8 md:justify-self-end">
-            <div className="mb-6 flex items-center justify-between">
-              <p className="text-sm font-bold text-ink">{t.contact.label}</p>
-              <span className="ml-4 h-px flex-1 bg-ink/10" />
-            </div>
-            <div className="grid gap-4">
-              {fields.map((field) => (
-                <label key={field.name} className="grid gap-2 text-xs font-bold uppercase tracking-[0.1em] text-ink/70">
-                  {field.label}
-                  <input required name={field.name} type={field.type} placeholder={field.placeholder} className="h-12 rounded-xl border border-ink/15 bg-white px-4 text-sm font-normal normal-case tracking-normal text-ink outline-none transition placeholder:text-ink/35 focus:border-secondary focus:ring-2 focus:ring-secondary/10" />
-                </label>
-              ))}
-              <label className="grid gap-2 text-xs font-bold uppercase tracking-[0.1em] text-ink/70">
-                {t.contact.message}
-                <textarea required name="message" rows={4} placeholder={t.contact.placeholders.message} className="resize-none rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm font-normal normal-case tracking-normal text-ink outline-none transition placeholder:text-ink/35 focus:border-secondary focus:ring-2 focus:ring-secondary/10" />
-              </label>
-            </div>
-            <button type="submit" className="mt-6 inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 text-sm font-bold text-white transition hover:bg-secondary">
-              {t.contact.send}<span aria-hidden="true">→</span>
-            </button>
-          </form>
-        </div>
-      </section>
+  const form = (
+    <form onSubmit={handleSubmit} className="w-full max-w-lg bg-white p-7 sm:p-9">
+      <p className="display-type text-3xl text-ink">{t.contact.label}</p>
+      <div className="mt-6 grid gap-5">
+        {fields.map((field) => (
+          <label key={field.name} className="grid gap-2 text-sm font-semibold text-ink/75">
+            {field.label}
+            <input required name={field.name} type={field.type} placeholder={field.placeholder} className="field font-normal" />
+          </label>
+        ))}
+        <label className="grid gap-2 text-sm font-semibold text-ink/75">
+          {t.contact.message}
+          <textarea required name="message" rows={4} placeholder={t.contact.placeholders.message} className="field h-auto resize-none py-3 font-normal" />
+        </label>
+      </div>
+      <button type="submit" className="btn btn-primary mt-7 w-full">{t.contact.send}</button>
+    </form>
+  );
 
-      <section className="bg-white px-5 py-16 sm:px-8 lg:px-12">
-        <div className="mx-auto grid max-w-7xl gap-8 border-t border-ink/10 pt-10 md:grid-cols-[0.8fr_1.2fr] md:items-end">
+  return (
+    <main className="bg-white">
+      <PageHero bg="bg-contact" title={t.contact.title} sub={t.contact.sub} aside={form}>
+        <a href={`mailto:${t.contact.email}`} className="text-link mt-10 inline-block break-all text-xl text-white hover:!text-primary">
+          {t.contact.email}
+        </a>
+        <p className="mt-3 text-sm text-white/60">{t.contact.note}</p>
+        <dl className="mt-10 grid max-w-md grid-cols-2 border-t border-white/25 pt-6 text-white">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.contact.nextTitle}</p>
-            <h2 className="display-type mt-4 text-3xl leading-tight text-ink sm:text-4xl">{t.contact.next}</h2>
+            <dt className="text-sm text-white/65">{t.contact.response}</dt>
+            <dd className="display-type mt-1 text-3xl">24 h</dd>
           </div>
-          <div className="flex flex-col justify-between gap-5 rounded-2xl border-l-4 border-primary bg-primary-light p-6 sm:flex-row sm:items-center sm:px-7">
-            <p className="text-sm text-ink/70">{t.pricing.price} · {t.pricing.unit}</p>
-            <Link href="/enroll" className="inline-flex items-center gap-3 text-sm font-bold text-secondary transition hover:text-primary-dark">
-              {t.nav.enroll}<span aria-hidden="true">→</span>
-            </Link>
+          <div className="border-l border-white/25 pl-6">
+            <dt className="text-sm text-white/65">{t.contact.languages}</dt>
+            <dd className="mt-2 text-lg font-semibold">{t.courses.items.en}, {t.courses.items.es.toLowerCase()}</dd>
+          </div>
+        </dl>
+      </PageHero>
+
+      <section className="bg-white px-5 py-20 sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_auto] md:items-end">
+          <SectionTitle title={t.contact.next} />
+          <div className="border-l-4 border-primary pl-6">
+            <p className="display-type text-3xl text-ink">{t.pricing.price}</p>
+            <p className="mt-1 text-ink/60">{t.pricing.unit}</p>
+            <Link href="/enroll" className="text-link mt-4 inline-block text-secondary">{t.nav.enroll}</Link>
           </div>
         </div>
       </section>

@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang } from "./LanguageProvider";
 import { LANGS } from "@/lib/i18n";
+
+const flagOf = (code: string) => (code === "en" ? "gb" : code);
 
 export default function Navbar() {
   const { lang, setLang, t } = useLang();
@@ -13,6 +15,7 @@ export default function Navbar() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const updateNavbar = () => setScrolled(window.scrollY > 24);
@@ -26,102 +29,163 @@ export default function Navbar() {
     setLanguageOpen(false);
   }, [pathname]);
 
+  // Ferme le menu des langues au clic extérieur ou avec Échap.
+  useEffect(() => {
+    if (!languageOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) setLanguageOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setLanguageOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [languageOpen]);
+
   const links = [
     { href: "/", label: t.nav.home },
     { href: "/courses", label: t.nav.courses },
     { href: "/schedule", label: t.nav.schedule },
     { href: "/pricing", label: t.nav.pricing },
-    { href: "/enroll", label: t.nav.enroll },
     { href: "/contact", label: t.nav.contact },
   ];
 
+  const solid = scrolled || open;
+
   return (
-    <header className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${scrolled ? "border-ink/10 bg-white/95 shadow-[0_10px_35px_rgba(23,35,31,0.08)] backdrop-blur-md" : "border-white/20 bg-white/10 backdrop-blur-sm"}`}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
-        <Link href="/" className={`flex items-center gap-3 text-xl font-extrabold tracking-tight transition-colors ${scrolled ? "text-ink" : "text-white"}`}>
-          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? "bg-white/95 shadow-soft backdrop-blur-md" : "bg-transparent"}`}>
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 transition-all duration-300 sm:px-8 lg:px-12 ${solid ? "h-[4.5rem]" : "h-24"}`}>
+        {/* Logo */}
+        <Link href="/" className="flex shrink-0 items-center gap-3">
+          <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-ink/5">
             <Image src="/logo.jpg" alt="Polygloth Fluency Academy" fill sizes="44px" priority className="object-contain p-0.5" />
           </span>
-          <span>Polygloth<span className="text-primary"> Fluency</span></span>
+          <span className={`text-lg font-extrabold leading-none tracking-tight transition-colors ${solid ? "text-ink" : "text-white"}`}>
+            Polygloth<span className={solid ? "text-secondary" : "text-primary"}> Fluency</span>
+            <span className={`mt-1 block text-[10px] font-bold uppercase tracking-[0.3em] ${solid ? "text-primary-dark" : "text-white/75"}`}>Academy</span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={pathname === l.href ? "page" : undefined}
-              className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${l.href === "/enroll" ? "ml-2 bg-primary text-white shadow-[0_10px_28px_rgba(184,145,31,0.22)] hover:-translate-y-0.5 hover:bg-secondary" : pathname === l.href ? (scrolled ? "bg-secondary/10 text-secondary" : "bg-white/15 text-white") : (scrolled ? "text-ink/70 hover:bg-ink/5 hover:text-ink" : "text-white/90 hover:bg-white/10 hover:text-white")}`}
-            >
-              {l.label}
-            </Link>
-          ))}
+        {/* Liens (ordinateur) */}
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => {
+            const active = pathname === l.href;
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative whitespace-nowrap px-3 py-2 text-[15px] font-semibold transition-colors xl:px-4 ${
+                  solid ? (active ? "text-secondary" : "text-ink/70 hover:text-secondary") : active ? "text-white" : "text-white/75 hover:text-white"
+                }`}
+              >
+                {l.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-primary transition-all duration-300 ${active ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
+                />
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="relative hidden lg:block">
-          <button
-            type="button"
-            onClick={() => setLanguageOpen((current) => !current)}
-            aria-label="Language"
-            aria-haspopup="listbox"
-            aria-expanded={languageOpen}
-            className={`flex h-11 min-w-40 items-center gap-2.5 rounded-xl border px-3.5 text-sm font-semibold shadow-sm transition ${scrolled ? "border-ink/10 bg-white text-ink hover:bg-surface-alt" : "border-white/30 bg-white/10 text-white hover:bg-white/20"}`}
-          >
-            <img src={`https://flagcdn.com/w40/${lang === "en" ? "gb" : lang}.png`} alt="" width={20} height={13} className="h-[13px] w-5 rounded-[2px] object-cover" />
-            <span className="flex-1 text-left">{LANGS.find((l) => l.code === lang)?.label}</span>
-            <span aria-hidden="true" className={`text-xs opacity-60 transition-transform ${languageOpen ? "rotate-180" : ""}`}>v</span>
-          </button>
+        {/* Actions (ordinateur) */}
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+          <div ref={langRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setLanguageOpen((v) => !v)}
+              aria-label="Language"
+              aria-haspopup="listbox"
+              aria-expanded={languageOpen}
+              className={`flex h-11 items-center gap-2 rounded-full px-3.5 text-sm font-bold uppercase transition ${
+                solid ? "border border-ink/10 bg-white text-ink hover:border-secondary/40" : "border border-white/35 bg-white/10 text-white backdrop-blur hover:bg-white/20"
+              }`}
+            >
+              <img src={`https://flagcdn.com/w40/${flagOf(lang)}.png`} alt="" width={20} height={14} className="h-3.5 w-5 rounded-[2px] object-cover" />
+              {lang}
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`opacity-60 transition-transform ${languageOpen ? "rotate-180" : ""}`}>
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
 
-          {languageOpen && (
-            <div role="listbox" aria-label="Language" className="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl border border-ink/10 bg-white p-1.5 shadow-[0_18px_45px_rgba(23,35,31,0.16)]">
-              <p className="px-2.5 pb-1 pt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink/40">Language</p>
-              {LANGS.map((l) => (
-                <button
-                  key={l.code}
-                  type="button"
-                  role="option"
-                  aria-selected={lang === l.code}
-                  onClick={() => {
-                    setLang(l.code);
-                    setLanguageOpen(false);
-                  }}
-                  className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-left text-sm font-semibold transition ${lang === l.code ? "bg-secondary text-white" : "text-ink/75 hover:bg-surface-alt hover:text-ink"}`}
-                >
-                  <img src={`https://flagcdn.com/w40/${l.code === "en" ? "gb" : l.code}.png`} alt="" width={24} height={16} className="h-4 w-6 rounded-[2px] object-cover shadow-sm" />
-                  <span className="flex-1">{l.label}</span>
-                  {lang === l.code && <span aria-hidden="true" className="text-xs">●</span>}
-                </button>
-              ))}
-            </div>
-          )}
+            {languageOpen && (
+              <div role="listbox" aria-label="Language" className="absolute right-0 mt-3 w-48 overflow-hidden rounded-lg border border-ink/5 bg-white p-1.5 shadow-lift">
+                {LANGS.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    role="option"
+                    aria-selected={lang === l.code}
+                    onClick={() => {
+                      setLang(l.code);
+                      setLanguageOpen(false);
+                    }}
+                    className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-semibold transition ${lang === l.code ? "bg-secondary-light text-secondary-dark" : "text-ink/75 hover:bg-surface-alt hover:text-ink"}`}
+                  >
+                    <img src={`https://flagcdn.com/w40/${flagOf(l.code)}.png`} alt="" width={24} height={16} className="h-4 w-6 rounded-[2px] object-cover shadow-sm" />
+                    <span className="flex-1">{l.label}</span>
+                    {lang === l.code && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-secondary" />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Link href="/enroll" aria-current={pathname === "/enroll" ? "page" : undefined} className="btn btn-primary !px-5 !py-3">
+            {t.nav.enroll}
+          </Link>
         </div>
 
-        <button onClick={() => setOpen(!open)} className={`flex h-10 w-10 items-center justify-center rounded-xl border transition lg:hidden ${scrolled ? "border-ink/10 bg-white text-ink" : "border-white/30 bg-white/10 text-white"}`} aria-label="Menu" aria-expanded={open}>
-          <span aria-hidden="true" className="text-lg leading-none">{open ? "×" : "≡"}</span>
+        {/* Bouton menu (mobile) */}
+        <button
+          onClick={() => setOpen(!open)}
+          className={`flex h-11 w-11 items-center justify-center rounded-full transition lg:hidden ${solid ? "bg-secondary-light text-secondary" : "border border-white/35 bg-white/10 text-white backdrop-blur"}`}
+          aria-label="Menu"
+          aria-expanded={open}
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}
+          </svg>
         </button>
       </div>
 
+      {/* Menu mobile */}
       {open && (
-        <div className="space-y-1 border-t border-ink/10 bg-white px-5 py-4 shadow-[0_16px_35px_rgba(23,35,31,0.1)] lg:hidden">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={pathname === l.href ? "page" : undefined} className={`block rounded-xl px-3 py-2.5 font-semibold ${pathname === l.href ? "bg-secondary/10 text-secondary" : "text-ink/75 hover:bg-surface-alt hover:text-ink"}`}>
-              {l.label}
-            </Link>
-          ))}
-          <div className="grid grid-cols-3 gap-2 pt-3">
+        <div className="h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-ink/5 bg-white px-5 pb-6 pt-3 lg:hidden">
+          <nav aria-label="Navigation mobile" className="grid gap-1">
+            {[...links, { href: "/enroll", label: t.nav.enroll }].map((l) => {
+              const active = pathname === l.href;
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center justify-between rounded-lg px-4 py-3.5 text-base font-semibold ${active ? "bg-secondary-light text-secondary-dark" : "text-ink/80 hover:bg-surface-alt"}`}
+                >
+                  {l.label}
+                  {active && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-primary" />}
+                </Link>
+              );
+            })}
+          </nav>
+          <div className="mt-4 grid grid-cols-3 gap-2 border-t border-ink/5 pt-4">
             {LANGS.map((l) => (
               <button
                 key={l.code}
                 type="button"
                 onClick={() => setLang(l.code)}
                 aria-pressed={lang === l.code}
-                className={`flex h-11 items-center justify-center gap-2 rounded-lg border px-2 text-sm font-bold transition ${lang === l.code ? "border-secondary bg-secondary text-white" : "border-ink/10 bg-surface-alt text-ink/75 hover:bg-secondary/10"}`}
+                className={`flex h-11 items-center justify-center gap-2 rounded-full border text-sm font-bold uppercase transition ${lang === l.code ? "border-secondary bg-secondary text-white" : "border-ink/10 text-ink/75 hover:bg-secondary-light"}`}
               >
-                <img src={`https://flagcdn.com/w40/${l.code === "en" ? "gb" : l.code}.png`} alt="" width={20} height={13} className="h-[13px] w-5 rounded-[2px] object-cover" />
-                {l.label}
+                <img src={`https://flagcdn.com/w40/${flagOf(l.code)}.png`} alt="" width={20} height={14} className="h-3.5 w-5 rounded-[2px] object-cover" />
+                {l.code}
               </button>
             ))}
           </div>
+          <Link href="/enroll" className="btn btn-primary mt-4 w-full">{t.hero.cta1}</Link>
         </div>
       )}
     </header>

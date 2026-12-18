@@ -25,6 +25,7 @@ const fr = {
     title: "Choisissez votre langue",
     sub: "Du niveau débutant au niveau avancé, avec un parcours adapté à vos objectifs.",
     lessons: "leçons",
+    level: "Niveau",
     cta: "Découvrir",
     items: {
       en: "Anglais", es: "Espagnol", fr: "Français", de: "Allemand", it: "Italien", ar: "Arabe",
@@ -152,7 +153,7 @@ const fr = {
     eyebrow: "Commencer",
     title: "Votre prochaine conversation commence ici",
     sub: "Choisissez votre langue, nous vous mettons en relation avec le bon professeur et vous commencez avec une séance d'essai offerte.",
-    note: "Sans engagement · Réponse sous 24 heures · Cours en ligne",
+    notes: ["Sans engagement", "Réponse sous 24 heures", "Cours en ligne"],
   },
   footer: { desc: "La plateforme pour apprendre les langues en ligne, simplement.", rights: "Tous droits réservés." },
 };
@@ -178,6 +179,7 @@ const en: Dict = {
     title: "Choose your language",
     sub: "From beginner to advanced, with a path tailored to your goals.",
     lessons: "lessons",
+    level: "Level",
     cta: "Explore",
     items: {
       en: "English", es: "Spanish", fr: "French", de: "German", it: "Italian", ar: "Arabic",
@@ -305,7 +307,7 @@ const en: Dict = {
     eyebrow: "Get started",
     title: "Your next conversation starts here",
     sub: "Choose your language, we connect you with the right teacher and you start with a free trial session.",
-    note: "No commitment · Reply within 24 hours · Online lessons",
+    notes: ["No commitment", "Reply within 24 hours", "Online lessons"],
   },
   footer: { desc: "The platform to learn languages online, simply.", rights: "All rights reserved." },
 };
@@ -329,6 +331,7 @@ const es: Dict = {
     title: "Elige tu idioma",
     sub: "De principiante a avanzado, con un recorrido adaptado a tus objetivos.",
     lessons: "lecciones",
+    level: "Nivel",
     cta: "Descubrir",
     items: {
       en: "Inglés", es: "Español", fr: "Francés", de: "Alemán", it: "Italiano", ar: "Árabe",
@@ -456,7 +459,7 @@ const es: Dict = {
     eyebrow: "Empezar",
     title: "Tu próxima conversación empieza aquí",
     sub: "Elige tu idioma, te ponemos en contacto con el profesor adecuado y comienzas con una sesión de prueba gratuita.",
-    note: "Sin compromiso · Respuesta en 24 horas · Clases en línea",
+    notes: ["Sin compromiso", "Respuesta en 24 horas", "Clases en línea"],
   },
   footer: { desc: "La plataforma para aprender idiomas en línea, de forma sencilla.", rights: "Todos los derechos reservados." },
 };

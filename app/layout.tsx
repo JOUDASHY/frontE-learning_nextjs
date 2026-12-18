@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import { LanguageProvider } from "@/components/LanguageProvider";
+
+const display = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Polygloth Fluency Academy - Online Language Courses",
@@ -16,8 +20,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
-      <body className="bg-white text-ink antialiased">
+    <html lang="fr" className={`${display.variable} ${sans.variable}`}>
+      <body className="bg-white font-sans text-ink antialiased">
         <LanguageProvider>
           <Navbar />
           {children}

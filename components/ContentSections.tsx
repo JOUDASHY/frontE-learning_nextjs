@@ -2,34 +2,68 @@
 
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
+import { SectionTitle } from "@/components/PageHero";
+
+const LANGUAGES = [
+  { key: "en", flag: "gb", city: "London", photo: "photo-london", hello: "Hello, how are you?", level: "A1 → C2", lessons: 140, tone: "bg-secondary text-white" },
+  { key: "es", flag: "es", city: "Madrid", photo: "photo-madrid", hello: "Hola, ¿qué tal?", level: "A1 → C1", lessons: 120, tone: "bg-primary text-ink" },
+] as const;
+
+/** Les deux langues, avec photo de ville. */
+export function LanguageCards({ className = "" }: { className?: string }) {
+  const { t } = useLang();
+  return (
+    <div className={`grid gap-px bg-ink/10 md:grid-cols-2 ${className}`}>
+      {LANGUAGES.map((l) => (
+        <Link key={l.key} href="/enroll" className={`group flex flex-col ${l.tone}`}>
+          <div className="relative h-72 overflow-hidden sm:h-96">
+            <div className={`photo absolute inset-0 transition duration-700 group-hover:scale-[1.03] ${l.photo}`} aria-hidden="true" />
+            <span className="absolute bottom-0 left-0 inline-flex items-center gap-2 bg-white px-4 py-2 text-sm font-semibold text-ink">
+              <img src={`https://flagcdn.com/w40/${l.flag}.png`} alt="" width={20} height={14} className="h-3.5 w-5 object-cover" />
+              {l.city}
+            </span>
+          </div>
+          <div className="flex flex-1 flex-col p-8 sm:p-10">
+            <h3 className="display-type text-4xl sm:text-5xl">{t.courses.items[l.key]}</h3>
+            <p className="display-type mt-2 text-xl italic opacity-80">« {l.hello} »</p>
+            <dl className="mt-8 grid grid-cols-2 gap-6 text-sm">
+              <div>
+                <dt className="opacity-70">{t.courses.level}</dt>
+                <dd className="mt-1 text-lg font-semibold">{l.level}</dd>
+              </div>
+              <div>
+                <dt className="opacity-70">{t.courses.lessons}</dt>
+                <dd className="mt-1 text-lg font-semibold">{l.lessons}</dd>
+              </div>
+            </dl>
+            <span className="text-link mt-8 self-start">{t.courses.cta}</span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export function AdvantagesSection() {
   const { t } = useLang();
   return (
-    <section className="border-y border-ink/10 bg-white px-5 py-16 sm:px-8 md:py-24 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.advantages.eyebrow}</p>
-            <h2 className="display-type mt-4 text-4xl leading-[1.05] text-ink sm:text-5xl">{t.advantages.title}</h2>
-            <p className="mt-5 max-w-md text-base leading-8 text-ink/65">{t.advantages.sub}</p>
-            <Link href="/contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-secondary px-6 py-3.5 text-sm font-bold text-white transition hover:bg-ink">
-              {t.nav.contact}<span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2">
-            {t.advantages.items.map((item, index) => (
-              <article key={item.t} className="bg-white p-6 sm:p-7">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary-light text-sm font-extrabold text-secondary">0{index + 1}</span>
-                  <span className="h-px w-10 bg-primary" />
-                </div>
-                <h3 className="mt-5 text-lg font-bold text-ink">{item.t}</h3>
-                <p className="mt-2 text-sm leading-7 text-ink/65">{item.d}</p>
-              </article>
-            ))}
-          </div>
+    <section className="bg-white px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionTitle title={t.advantages.title} sub={t.advantages.sub} />
+          <Link href="/contact" className="btn btn-secondary mt-8">{t.nav.contact}</Link>
         </div>
+        <ol className="border-t border-ink/15">
+          {t.advantages.items.map((item, index) => (
+            <li key={item.t} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-ink/15 py-7 sm:grid-cols-[4rem_1fr]">
+              <span className="display-type text-2xl text-primary-dark">{index + 1}</span>
+              <div>
+                <h3 className="text-xl font-semibold text-ink">{item.t}</h3>
+                <p className="mt-2 leading-7 text-ink/65">{item.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -38,26 +72,22 @@ export function AdvantagesSection() {
 export function ProgramSection() {
   const { t } = useLang();
   return (
-    <section className="review-band px-5 py-16 sm:px-8 md:py-24 lg:px-12">
+    <section className="bg-cream px-5 py-20 sm:px-8 md:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.program.eyebrow}</p>
-          <h2 className="display-type mt-4 text-4xl leading-[1.05] text-ink sm:text-5xl">{t.program.title}</h2>
-          <p className="mt-5 text-base leading-8 text-ink/65">{t.program.sub}</p>
-        </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <SectionTitle title={t.program.title} sub={t.program.sub} />
+        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
           {t.program.items.map((item, index) => (
-            <article key={item.t} className="surface-panel rounded-2xl p-7 shadow-[0_12px_35px_rgba(23,35,31,0.05)]">
-              <span className="display-type text-5xl italic text-primary">0{index + 1}</span>
-              <h3 className="mt-5 display-type text-2xl text-ink">{item.t}</h3>
-              <p className="mt-4 text-sm leading-7 text-ink/65">{item.d}</p>
-            </article>
+            <li key={item.t} className={`border-t-2 pt-6 ${index === 1 ? "border-primary" : "border-secondary"}`}>
+              <span className="display-type text-6xl text-ink/20">{index + 1}</span>
+              <h3 className="display-type mt-4 text-3xl text-ink">{item.t}</h3>
+              <p className="mt-4 leading-7 text-ink/65">{item.d}</p>
+            </li>
           ))}
-        </div>
-        <div className="mt-8 flex flex-col gap-4 rounded-2xl border-l-4 border-primary bg-white px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="max-w-2xl text-sm leading-7 text-ink/70">{t.program.outcome}</p>
-          <Link href="/courses" className="shrink-0 text-sm font-bold text-secondary hover:text-primary-dark">{t.nav.courses} →</Link>
-        </div>
+        </ol>
+        <p className="mt-14 max-w-2xl border-l-4 border-primary pl-6 text-lg leading-8 text-ink/80">
+          {t.program.outcome}{" "}
+          <Link href="/courses" className="text-link text-secondary">{t.nav.courses}</Link>
+        </p>
       </div>
     </section>
   );
@@ -66,28 +96,32 @@ export function ProgramSection() {
 export function TeachersSection() {
   const { t } = useLang();
   return (
-    <section className="bg-white px-5 py-16 sm:px-8 md:py-24 lg:px-12">
-      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
-        <div className="rounded-2xl bg-secondary p-8 text-white sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t.teachers.eyebrow}</p>
-          <h2 className="display-type mt-4 text-4xl leading-[1.05] sm:text-5xl">{t.teachers.title}</h2>
-          <p className="mt-5 text-base leading-8 text-white/80">{t.teachers.sub}</p>
-          <div className="mt-9 grid grid-cols-2 gap-3 border-t border-white/20 pt-6">
-            <div><p className="display-type text-2xl text-primary sm:text-3xl">{t.teachers.card1.v}</p><p className="mt-1 text-xs text-white/70">{t.teachers.card1.l}</p></div>
-            <div><p className="display-type text-2xl text-primary sm:text-3xl">{t.teachers.card2.v}</p><p className="mt-1 text-xs text-white/70">{t.teachers.card2.l}</p></div>
+    <section className="bg-white px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div>
+          <div className="photo photo-teacher aspect-[4/5] w-full" role="presentation" />
+          <div className="grid grid-cols-2 bg-ink text-white">
+            <div className="px-6 py-5">
+              <p className="display-type text-3xl text-primary">{t.teachers.card1.v}</p>
+              <p className="mt-1 text-sm text-white/70">{t.teachers.card1.l}</p>
+            </div>
+            <div className="border-l border-white/15 px-6 py-5">
+              <p className="display-type text-3xl text-primary">{t.teachers.card2.v}</p>
+              <p className="mt-1 text-sm text-white/70">{t.teachers.card2.l}</p>
+            </div>
           </div>
         </div>
-        <div className="flex flex-col justify-center">
-          <p className="text-base leading-9 text-ink/75 sm:text-lg">{t.teachers.text}</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div>
+          <SectionTitle title={t.teachers.title} sub={t.teachers.sub} />
+          <p className="display-type mt-8 text-2xl leading-10 text-ink/85">{t.teachers.text}</p>
+          <ul className="mt-10 border-t border-ink/15">
             {t.method.features.slice(0, 2).map((feature) => (
-              <div key={feature.t} className="border-t border-ink/10 pt-5">
-                <span className="text-2xl" aria-hidden="true">{feature.icon}</span>
-                <h3 className="mt-3 font-bold text-ink">{feature.t}</h3>
-                <p className="mt-2 text-sm leading-7 text-ink/65">{feature.d}</p>
-              </div>
+              <li key={feature.t} className="border-b border-ink/15 py-5">
+                <span className="block font-semibold text-ink">{feature.t}</span>
+                <span className="mt-1 block leading-7 text-ink/65">{feature.d}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
@@ -97,19 +131,23 @@ export function TeachersSection() {
 export function FaqSection() {
   const { t } = useLang();
   return (
-    <section className="review-band px-5 py-16 sm:px-8 md:py-24 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.faq.eyebrow}</p>
-          <h2 className="display-type mt-4 text-4xl leading-[1.05] text-ink sm:text-5xl">{t.faq.title}</h2>
-          <p className="mt-5 text-base leading-8 text-ink/65">{t.faq.sub}</p>
+    <section className="bg-cream px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionTitle title={t.faq.title} sub={t.faq.sub} />
+          <p className="mt-8 text-ink/70">
+            <Link href="/contact" className="text-link text-secondary">{t.nav.contact}</Link>
+          </p>
         </div>
-        <div className="mt-12 grid gap-x-10 md:grid-cols-2">
-          {t.faq.items.map((item) => (
-            <article key={item.q} className="border-t border-ink/10 py-6">
-              <h3 className="text-base font-bold text-ink">{item.q}</h3>
-              <p className="mt-3 text-sm leading-7 text-ink/65">{item.a}</p>
-            </article>
+        <div className="border-t border-ink/15">
+          {t.faq.items.map((item, i) => (
+            <details key={item.q} className="group border-b border-ink/15" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-semibold text-ink transition hover:text-secondary [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <span aria-hidden="true" className="display-type mt-[-0.15rem] text-3xl leading-none text-primary-dark transition group-open:rotate-45">+</span>
+              </summary>
+              <p className="max-w-2xl pb-7 leading-7 text-ink/70">{item.a}</p>
+            </details>
           ))}
         </div>
       </div>
@@ -120,41 +158,40 @@ export function FaqSection() {
 export function FinalCtaSection() {
   const { t } = useLang();
   return (
-    <section className="bg-secondary px-5 py-16 text-white sm:px-8 md:py-20 lg:px-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t.finalCta.eyebrow}</p>
-          <h2 className="display-type mt-4 text-4xl leading-[1.05] sm:text-5xl">{t.finalCta.title}</h2>
-          <p className="mt-5 text-base leading-8 text-white/80">{t.finalCta.sub}</p>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.1em] text-primary">{t.finalCta.note}</p>
+    <section className="grid bg-secondary text-white lg:grid-cols-2">
+      <div className="px-5 py-20 sm:px-12 md:py-28 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))]">
+        <div className="max-w-xl">
+          <h2 className="display-type text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{t.finalCta.title}</h2>
+          <p className="mt-6 text-lg leading-8 text-white/85">{t.finalCta.sub}</p>
+          <Link href="/enroll" className="btn btn-primary mt-10 hover:!bg-white hover:!text-ink">{t.cta.btn}</Link>
+          <ul className="mt-10 grid gap-2 border-t border-white/20 pt-6 text-white/80 sm:grid-cols-3">
+            {t.finalCta.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
         </div>
-        <Link href="/enroll" className="inline-flex shrink-0 items-center gap-4 rounded-full bg-primary px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-secondary">
-          {t.cta.btn}<span aria-hidden="true">→</span>
-        </Link>
       </div>
+      <div className="photo photo-friends min-h-[22rem]" role="presentation" />
     </section>
   );
 }
 
 export function GallerySection() {
   const { t } = useLang();
+  const layout = ["md:col-span-7", "md:col-span-5 md:mt-24", "md:col-span-5", "md:col-span-7"];
   return (
-    <section className="bg-white px-5 py-16 sm:px-8 md:py-24 lg:px-12">
+    <section className="bg-cream px-5 py-20 sm:px-8 md:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.gallery.eyebrow}</p>
-          <h2 className="display-type mt-4 text-4xl leading-[1.05] text-ink sm:text-5xl">{t.gallery.title}</h2>
-          <p className="mt-5 text-base leading-8 text-ink/65">{t.gallery.sub}</p>
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {t.gallery.items.map((item) => (
-            <article key={item.t} className="group overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_12px_35px_rgba(23,35,31,0.06)]">
-              <div className={`visual-photo h-64 sm:h-72 ${item.cls}`} aria-hidden="true" />
-              <div className="p-6">
+        <SectionTitle title={t.gallery.title} sub={t.gallery.sub} />
+        <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-12">
+          {t.gallery.items.map((item, i) => (
+            <figure key={item.t} className={layout[i % layout.length]}>
+              <div className={`photo aspect-[4/3] w-full ${item.cls}`} aria-hidden="true" />
+              <figcaption className="mt-5 max-w-md">
                 <h3 className="display-type text-2xl text-ink">{item.t}</h3>
-                <p className="mt-3 text-sm leading-7 text-ink/65">{item.d}</p>
-              </div>
-            </article>
+                <p className="mt-2 leading-7 text-ink/65">{item.d}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
